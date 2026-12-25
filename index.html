@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07151c">
+  <title>Iron Tide — Pacific Defense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Iron Tide home"><span class="brand-mark">IT</span><span>IRON<span class="brand-light">TIDE</span></span></a>
+      <div class="top-status"><span class="live-dot"></span> PACIFIC DEFENSE NETWORK <span class="status-divider">/</span> <span id="network-status">ALL SECTORS QUIET</span></div>
+      <button class="sound-button" id="sound-toggle" aria-label="Toggle sound">◖)) <span>SOUND</span></button>
+    </header>
+
+    <section class="screen active" id="hangar-screen">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YEAR 2049&nbsp; / &nbsp;PACIFIC RIM</div>
+          <h1>THE TIDE<br>IS <em>TURNING.</em></h1>
+          <p class="hero-description">Something enormous is moving beneath the Pacific. Choose your craft. Hold the line. Bring the coast home.</p>
+          <div class="mission-stats"><div><span class="stat-label">THREAT LEVEL</span><span class="threat"><i></i><i></i><i></i><i></i><i class="dim"></i> <b>SEVERE</b></span></div><div><span class="stat-label">ACTIVE SECTOR</span><span class="stat-value">SHATTERDOME 07 <span class="coords">34° N / 142° E</span></span></div></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div><div class="radar-ring ring-three"></div><div class="radar-cross">+</div><div class="radar-readout">SONAR CONTACT<br><b>DEPTH: 2,400 M</b></div><div class="hero-silhouette">⚠</div><div class="art-caption">UNIDENTIFIED SIGNAL <span>•••</span></div></div>
+      </div>
+      <div class="section-heading"><div><span class="section-index">01</span><h2>CHOOSE YOUR <em>UNIT</em></h2></div><span class="section-note">SELECT A DEPLOYMENT CLASS</span></div>
+      <div class="vehicle-grid" id="vehicle-grid"></div>
+      <div class="deployment-row"><div class="selected-readout"><span class="selection-pip"></span><span id="selected-summary">UNIT SELECTED — SKYFANG / MULTIROLE JET</span></div><button class="deploy-button" id="deploy-button">DEPLOY UNIT <span>↗</span></button></div>
+      <div class="hangar-foot"><span>OPERATION IRON TIDE <span class="muted">//</span> CLASSIFIED</span><span>ARROW KEYS / WASD TO MOVE <span class="muted">·</span> SPACE TO FIRE</span><span>VER 2.049.7</span></div>
+    </section>
+
+    <section class="screen game-screen" id="game-screen">
+      <div class="game-topline"><button class="back-button" id="back-button">← HANGAR</button><div class="game-mission-title"><span class="live-dot"></span> OPERATION IRON TIDE <span class="status-divider">/</span> <span id="game-unit-name">SKYFANG</span></div><div class="game-top-right"><span id="wave-label">WAVE 01</span><span class="status-divider">/</span><span id="timer-label">00:00</span></div></div>
+      <div class="game-frame"><canvas id="game-canvas" aria-label="Iron Tide arcade game"></canvas>
+        <div class="hud hud-top-left"><div class="hud-label">HULL INTEGRITY</div><div class="health-track"><div class="health-fill" id="health-fill"></div></div></div>
+        <div class="hud hud-top-right"><div class="hud-label">THREAT SIGNATURE</div><div class="threat-readout" id="threat-readout">SCOUTS DETECTED</div></div>
+        <div class="boss-hud" id="boss-hud"><div class="boss-label">KAIJU CLASS IV <b>“THE DROWNED”</b></div><div class="boss-track"><div id="boss-fill"></div></div></div>
+        <div class="center-message" id="center-message"><strong>HOLD THE LINE</strong><span>Eliminate hostile contacts to protect the coast</span></div>
+        <div class="game-bottom"><span id="score-label">SCORE&nbsp; 000000</span><span class="control-hint">MOVE <b>W A S D</b> / <b>↑ ↓ ← →</b><span class="hint-sep">·</span> FIRE <b>SPACE</b> / <b>CLICK</b><span class="hint-sep">·</span> SPECIAL <b>SHIFT</b></span><span id="ammo-label">SPECIAL&nbsp; READY</span></div>
+        <div class="touch-controls" id="touch-controls"><div class="touch-dpad"><button data-key="ArrowUp">▲</button><div><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div></div><div class="touch-actions"><button class="fire-touch" data-key="Space">FIRE</button><button class="special-touch" data-key="Shift">SPECIAL</button></div></div>
+        <div class="result-overlay" id="result-overlay"><div class="result-card"><div class="result-kicker" id="result-kicker">MISSION COMPLETE</div><h2 id="result-title">THE COAST HOLDS.</h2><p id="result-copy">The Pacific is quiet. For now.</p><div class="result-score" id="result-score">SCORE <b>000000</b></div><div class="result-actions"><button class="deploy-button" id="replay-button">FLY AGAIN ↗</button><button class="back-button" id="result-hangar">RETURN TO HANGAR</button></div></div></div>
+      </div>
+      <div class="game-foot"><span>SHATTERDOME 07 <span class="muted">//</span> NORTH PACIFIC</span><span>DEFENSE NETWORK <b>● ONLINE</b></span></div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
